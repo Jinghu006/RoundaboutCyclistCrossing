@@ -1,0 +1,24 @@
+# Per-record data must never enter git (openDD CC BY-ND, varieD terms, rounD licence)
+*.npy
+*.npz
+*.csv
+*.pkl
+*.parquet
+*.sqlite
+*.db
+*.zip
+*.7z
+
+# Per-site budget JSON files contain per-vehicle / per-event fields (_v, _ta).
+# Only stripped summaries may be committed; scripts/tools/check_outputs.py enforces this.
+outputs/**/v1_budget_*.json
+!outputs/**/v1_budget_*_summary.json
+
+# Python / OS / editor
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
