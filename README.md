@@ -25,6 +25,8 @@ The scripts are copies. The originals stay in place, so existing results can sti
 | scripts/openDD | same | v1_predict.py, v1_budget.py, v1_budget_pool.py | Results v1 of 2026-11-28 |
 | scripts/rounD | F:\RoundaboutDataset\rounD_analysis\scripts | r0_*.py, r1_*.py | rounD census of 2026-11-28 |
 | scripts/varieD | F:\RoundaboutDataset\varieD_analysis\scripts | c0_check.py, c1_census.py | varieD integrity check and census of 2026-11-28 |
+| scripts/openDD | F:\RoundaboutDataset\openDD\analysis\scripts | s_common.py, s2_recall99.py, s3_noise.py | Supplementary analyses S2 and S3 of 2026-11-30 |
+| scripts/varieD | F:\RoundaboutDataset\varieD_analysis\scripts | s1_varied_events.py, s1_varied_eval.py | Supplementary analysis S1 (external test) of 2026-11-30; per-event cache written outside shared folders |
 
 The scripts read and write absolute paths under F:\RoundaboutDataset. k1_3a_events.py writes per-event .npy files and v1_budget.py writes JSON with per-vehicle and per-event fields (_v, _ta); both stay on the analysis machine and are excluded from git.
 
