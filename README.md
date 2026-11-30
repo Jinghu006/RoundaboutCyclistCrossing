@@ -17,6 +17,17 @@ This repository is independent of the RoundaboutCyclistCAV journal repository. I
 
 The scripts are copies. The originals stay in place, so existing results can still be traced to the script that produced them. Data paths inside the scripts point to F:\RoundaboutDataset on the analysis machine.
 
+## Script provenance (copied 2026-11-30)
+
+| Folder | Original location | Scripts | Produced |
+|---|---|---|---|
+| scripts/openDD | F:\RoundaboutDataset\openDD\analysis\scripts | k1_*.py, resume_extract.py | Exploration of 2026-10-21 (inventory, geometry, crosswalks, approach events) |
+| scripts/openDD | same | v1_predict.py, v1_budget.py, v1_budget_pool.py | Results v1 of 2026-11-28 |
+| scripts/rounD | F:\RoundaboutDataset\rounD_analysis\scripts | r0_*.py, r1_*.py | rounD census of 2026-11-28 |
+| scripts/varieD | F:\RoundaboutDataset\varieD_analysis\scripts | c0_check.py, c1_census.py | varieD integrity check and census of 2026-11-28 |
+
+The scripts read and write absolute paths under F:\RoundaboutDataset. k1_3a_events.py writes per-event .npy files and v1_budget.py writes JSON with per-vehicle and per-event fields (_v, _ta); both stay on the analysis machine and are excluded from git.
+
 ## Data and licences
 
 | Dataset | Local path (analysis machine) | Licence and rules |
