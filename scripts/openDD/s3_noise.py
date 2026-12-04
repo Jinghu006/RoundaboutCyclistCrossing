@@ -9,14 +9,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import s_common as C
 root, ana, cache, tag = sys.argv[1:5]; sigma = float(sys.argv[5]); delta = float(sys.argv[6])
 seeds = [int(s) for s in sys.argv[7].split(',')]; DS = [int(a) for a in sys.argv[8].split(',')]
-out = os.path.join(ana, 'out_vehits'); data, dev = C.load(root, ana, cache)
+FSETS = sys.argv[9].split(',') if len(sys.argv) > 9 else ['KR', 'KM']   # post-hoc rerun (2026-12-02 review): KRp,KMnh
+out = os.path.join(ana, 'out_vehits'); data, dev = C.load(root, ana, cache); ALLFS = {**C.FS, **C.fs_posthoc(ana)}
 res = dict(tag=tag, sigma=sigma, delta=delta, seeds=seeds, per_seed={})
 for sd in seeds:
     R_all = C.rows(data, DS, 'recomp', sigma, delta, seed=1000 + sd); rs = {}
     for d in DS:
         R_ = [r for r in R_all if r['d'] == d]; y, site, grp, cyc, tests = C.arrays(R_); tmask = np.isin(site, tests); SP = C.splits(y, site, grp, tests)
-        for fs in ['KR', 'KM']:
-            X = np.array([C.FS[fs](r) for r in R_])
+        for fs in FSETS:
+            X = np.array([ALLFS[fs](r) for r in R_])
             for sc, sp in SP.items():
                 p = np.full(len(y), np.nan)
                 for tr, te in sp: p[te] = C.gbm().fit(X[tr], y[tr]).predict_proba(X[te])[:, 1]

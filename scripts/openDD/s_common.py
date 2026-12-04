@@ -91,6 +91,11 @@ def rows(data, dists, mode='orig', sigma=0.0, delta=0.0, seed=0):
 
 FS = {'K': lambda r: r['K'], 'KR': lambda r: r['K'] + r['R'], 'KM': lambda r: r['K'] + r['M']}
 
+def fs_posthoc(ana):
+    """Post-hoc feature sets (2026-12-01 diagnostics): KRp = K+R with r - R; KMnh = K+M without h_w."""
+    G = json.load(open(os.path.join(ana, 'out', 'k1_1_geometry.json'))); RO = {k: v['ring_radius_median'] for k, v in G.items()}
+    return {'KRp': lambda r: r['K'] + r['R'][:2] + [r['R'][2] - RO[r['rdb']]], 'KMnh': lambda r: r['K'] + r['M'][:5]}
+
 def wauc(s, y, w):
     o = np.argsort(s, kind='mergesort'); s, y, w = s[o], y[o], w[o]
     _, idx, inv = np.unique(s, return_index=True, return_inverse=True)

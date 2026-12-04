@@ -10,7 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import s_common as C
 root, ana, cache = sys.argv[1], sys.argv[2], sys.argv[3]
 DS = [int(a) for a in sys.argv[4].split(',')] if len(sys.argv) > 4 else [25, 20, 15]
+FSETS = sys.argv[5].split(',') if len(sys.argv) > 5 else ['KR', 'KM']   # post-hoc rerun (2026-12-02 review): KRp,KMnh
 out = os.path.join(ana, 'out_vehits'); os.makedirs(out, exist_ok=True)
+ALLFS = {**C.FS, **C.fs_posthoc(ana)}
 data, dev = C.load(root, ana, cache); rng = np.random.default_rng(20261130); NB = 2000
 def thr99(p, y):
     pc = np.sort(p[y == 1]); k = int(np.floor(0.01 * len(pc)))
@@ -21,8 +23,8 @@ for d in DS:
     ucyc, cinv = np.unique(cyc, return_inverse=True)
     BW = np.stack([np.bincount(rng.integers(0, len(ucyc), len(ucyc)), minlength=len(ucyc))[cinv] for _ in range(NB)]).astype(float)
     od = {}
-    for fs in ['KR', 'KM']:
-        X = np.array([C.FS[fs](r) for r in R_])
+    for fs in FSETS:
+        X = np.array([ALLFS[fs](r) for r in R_])
         for sc, sp in SP.items():
             flag = np.full(len(y), np.nan); thr_list = []
             for tr, te in sp:
@@ -40,4 +42,4 @@ for d in DS:
                                         share_flagged=round(share, 3), thresholds=thr_list, per_site=persite)
             print(d, fs, sc, json.dumps({k: od[f'{fs}|gbm|{sc}'][k] for k in ['n', 'recall', 'recall_ci', 'fpr', 'fpr_ci', 'share_flagged']}), flush=True)
     res['per_d'][d] = od
-json.dump(res, open(os.path.join(out, 's2_recall99_d' + '_'.join(map(str, DS)) + '.json'), 'w'), indent=1)
+json.dump(res, open(os.path.join(out, 's2_recall99_' + ('' if FSETS == ['KR', 'KM'] else '_'.join(FSETS) + '_') + 'd' + '_'.join(map(str, DS)) + '.json'), 'w'), indent=1)
